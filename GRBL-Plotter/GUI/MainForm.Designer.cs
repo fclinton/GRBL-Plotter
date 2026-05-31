@@ -435,6 +435,7 @@ namespace GrblPlotter
             this.textWizzardToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.createBarcodeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.imageToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.pdfToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.createSimpleShapesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.wireCutterToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.createJogPathToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -3158,6 +3159,7 @@ namespace GrblPlotter
             this.textWizzardToolStripMenuItem,
             this.createBarcodeToolStripMenuItem,
             this.imageToolStripMenuItem,
+            this.pdfToolStripMenuItem,
             this.createSimpleShapesToolStripMenuItem,
             this.directControlToolStripMenuItem,
             this.wireCutterToolStripMenuItem,
@@ -3183,6 +3185,12 @@ namespace GrblPlotter
             this.imageToolStripMenuItem.Name = "imageToolStripMenuItem";
             resources.ApplyResources(this.imageToolStripMenuItem, "imageToolStripMenuItem");
             this.imageToolStripMenuItem.Click += new System.EventHandler(this.ImageToolStripMenuItem_Click);
+            //
+            // pdfToolStripMenuItem
+            //
+            this.pdfToolStripMenuItem.Name = "pdfToolStripMenuItem";
+            resources.ApplyResources(this.pdfToolStripMenuItem, "pdfToolStripMenuItem");
+            this.pdfToolStripMenuItem.Click += new System.EventHandler(this.PdfToolStripMenuItem_Click);
             // 
             // createSimpleShapesToolStripMenuItem
             // 
@@ -4019,6 +4027,7 @@ namespace GrblPlotter
         private System.Windows.Forms.ToolStripMenuItem createGCodeToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem textWizzardToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem imageToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem pdfToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem createSimpleShapesToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem saveMachineParametersToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem loadMachineParametersToolStripMenuItem;

@@ -27,7 +27,7 @@ DefaultGroupName={#MyAppName}
 UninstallDisplayIcon={app}\{#MyAppExeName}
 OutputDir=Output
 OutputBaseFilename=GRBL-Plotter_Setup
-AppCopyright=Copyright © 2015-2023 SH
+AppCopyright=Copyright ï¿½ 2015-2023 SH
 WizardImageFile=image_modell_328.bmp
 WizardSmallImageFile=image_modell_55.bmp
 WizardStyle=modern
@@ -62,6 +62,9 @@ Source: "{#MyReleasePath}GRBL-Plotter.exe"; DestDir: "{app}"; Flags: ignoreversi
 Source: "{#MyReleasePath}GRBL-Plotter.pdb"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#MyReleasePath}NLog.config"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#MyReleasePath}*.dll"; DestDir: "{app}"; Flags: ignoreversion
+; native pdfium rasterizer (PDF import) - bitness-specific, loaded at runtime by PdfiumViewer
+Source: "{#MyReleasePath}x86\*"; DestDir: "{app}\x86"; Flags: ignoreversion
+Source: "{#MyReleasePath}x64\*"; DestDir: "{app}\x64"; Flags: ignoreversion
 Source: "{#MyReleasePath}ar\*"; DestDir: "{app}\ar"; Flags: ignoreversion
 Source: "{#MyReleasePath}cs\*"; DestDir: "{app}\cs"; Flags: ignoreversion
 Source: "{#MyReleasePath}de-DE\*"; DestDir: "{app}\de-DE"; Flags: ignoreversion

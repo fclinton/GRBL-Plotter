@@ -278,6 +278,23 @@ namespace GrblPlotter
             }
         }
 
+        public void LoadExternBitmap(Bitmap bmp, string sourceName)		// called from MainFormLoadFile (PDF import)
+        {
+            if (bmp == null) return;
+            try
+            {
+                lastFile = sourceName;
+                originalImage = new Bitmap(bmp);
+                Logger.Info("### LoadExternBitmap: {0}", sourceName);
+                ProcessLoading();   // reset color corrections
+            }
+            catch (Exception err)
+            {
+                Logger.Error(err, "LoadExternBitmap ");
+                MessageBox.Show("Error loading bitmap:\r\n" + err.Message, "Error");
+            }
+        }
+
         private void CopyToolStripMenuItem_Click(object sender, EventArgs e)
         { Clipboard.SetImage(pictureBox1.Image); }
 

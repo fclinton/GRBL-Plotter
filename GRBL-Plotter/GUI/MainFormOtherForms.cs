@@ -138,9 +138,20 @@ namespace GrblPlotter
          ********************************************************************/
         private void ImageToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            EnsureImageForm(false);
+            if (showFormInFront) _image_form.Show(this);
+            else _image_form.Show();
+
+            showFormsToolStripMenuItem.Visible = true;
+            _image_form.WindowState = FormWindowState.Normal;
+        }
+        // Create the image-to-gcode form (and wire its events) if needed. Shared by the menu and the
+        // file-load dispatch (image and PDF). loadFile=true skips loading the built-in sample image.
+        private void EnsureImageForm(bool loadFile)
+        {
             if (_image_form == null)
             {
-                _image_form = new GCodeFromImage();
+                _image_form = new GCodeFromImage(loadFile);
                 _image_form.FormClosed += FormClosed_ImageToGCode;
                 _image_form.btnGenerate.Click += GetGCodeFromImage;      // assign btn-click event in MainFormgetCodetransform.cs
                 _image_form.BtnReloadPattern.Click += LoadLastGraphic;
@@ -151,14 +162,23 @@ namespace GrblPlotter
             {
                 _image_form.Visible = false;
             }
-            if (showFormInFront) _image_form.Show(this);
-            else _image_form.Show();
-
-            showFormsToolStripMenuItem.Visible = true;
-            _image_form.WindowState = FormWindowState.Normal;
         }
         private void FormClosed_ImageToGCode(object sender, FormClosedEventArgs e)
         { _image_form = null; EventCollector.SetOpenForm("FCimg"); }
+
+        /********************************************************************
+         * PDF -> reuses the image-to-gcode form after rasterizing a page
+         ********************************************************************/
+        private void PdfToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using (OpenFileDialog ofd = new OpenFileDialog())
+            {
+                ofd.FileName = "";
+                ofd.Filter = "PDF (*.pdf)|*.pdf|All files (*.*)|*.*";
+                if (ofd.ShowDialog() == DialogResult.OK)
+                    LoadFile(ofd.FileName);
+            }
+        }
 
         /********************************************************************
          * Shape

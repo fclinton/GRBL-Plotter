@@ -1,6 +1,9 @@
 ## History
 Needs to be read from the bottom up ;-)  
 
+### Unreleased
+- Import from PDF: pick a single page, rasterize it (PdfiumViewer / pdfium) and reuse the image import pipeline. Groundwork for future bulk page-to-job conversion.
+
 ### [2025-04 Version 1.7.5.x](https://github.com/svenhb/GRBL-Plotter/releases/tag/v.1.7.5.0)
 - Uses the $I command on 1st connect to identify the machine and automatically load the connected INI file
 - Pixel art, individual command, e.g. for liquid dispenser

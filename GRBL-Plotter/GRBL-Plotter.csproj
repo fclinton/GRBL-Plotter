@@ -123,6 +123,9 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>DLLs\NLog.dll</HintPath>
     </Reference>
+    <Reference Include="PdfiumViewer">
+      <HintPath>DLLs\PdfiumViewer.dll</HintPath>
+    </Reference>
     <Reference Include="PresentationCore" />
     <Reference Include="QRCoder">
       <HintPath>DLLs\QRCoder.dll</HintPath>
@@ -414,6 +417,13 @@
     <Compile Include="GCodeCreation\CreateFromForm\GCodeFromImage.Designer.cs">
       <DependentUpon>GCodeFromImage.cs</DependentUpon>
     </Compile>
+    <Compile Include="GCodeCreation\CreateFromForm\PdfImport\PdfWrapper.cs" />
+    <Compile Include="GCodeCreation\CreateFromForm\PdfImport\PdfPageSelectForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GCodeCreation\CreateFromForm\PdfImport\PdfPageSelectForm.Designer.cs">
+      <DependentUpon>PdfPageSelectForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="GUI\MainForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -496,6 +506,14 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>ResStrings.resx</DependentUpon>
     </Compile>
+    <Content Include="DLLs\x86\pdfium.dll">
+      <Link>x86\pdfium.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="DLLs\x64\pdfium.dll">
+      <Link>x64\pdfium.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="data\automations\example_beep_melody.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -1796,6 +1814,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="GCodeCreation\CreateFromForm\GCodeFromImage.resx">
       <DependentUpon>GCodeFromImage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GCodeCreation\CreateFromForm\PdfImport\PdfPageSelectForm.resx">
+      <DependentUpon>PdfPageSelectForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="GCodeCreation\CreateFromForm\GCodeFromShape.de-DE.resx">
       <DependentUpon>GCodeFromShape.cs</DependentUpon>

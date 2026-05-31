@@ -106,6 +106,7 @@ namespace GrblPlotter
         private const string extensionHPGL = ".plt,.hpgl";
         private const string extensionCSV = ".csv,.dat";
         private const string extensionJson = ".pdn-json";
+        private const string extensionPDF = ".pdf";
 
         private const string loadFilter = "G-Code (*.nc, *.cnc, *.ngc, *.gcode, *.tap)|*.nc;*.cnc;*.ngc;*.gcode;*.tap|" +
                                             "SVG - Scalable Vector Graphics|*.svg|" +
@@ -115,6 +116,7 @@ namespace GrblPlotter
                                             "Drill files (*.drd, *.drl, *.dri)|*.drd;*.drl;*.dri|" +
                                             "Gerber files (*.gbr, *.ger, kicad)|*.gbr;*.ger;*.gtl;*.gbl;*.gts;*.gbs;*.gto;*.gbo;*.gko;*.g2l;*.g3l|" +
                                             "Images (*.bmp,*.gif,*.png,*.jpg)|*.bmp;*.gif;*.png;*.jpg|" +
+                                            "PDF - Portable Document Format (*.pdf)|*.pdf|" +
                                             "PaintDotNet Layers(*.pdn-json)|*.pdn-json|" +
                                             "All files (*.*)|*.*";
 
@@ -751,19 +753,7 @@ namespace GrblPlotter
             }
             else if (extensionPicture.Contains(ext))  //((ext == ".bmp") || (ext == ".gif") || (ext == ".png") || (ext == ".jpg"))
             {
-                if (_image_form == null)
-                {
-                    _image_form = new GCodeFromImage(true);
-                    _image_form.FormClosed += FormClosed_ImageToGCode;
-                    _image_form.btnGenerate.Click += GetGCodeFromImage;      // assign btn-click event
-                    _image_form.BtnReloadPattern.Click += LoadLastGraphic;
-                    _image_form.CBoxPatternFiles.SelectedIndexChanged += LoadSelectedGraphicImage;
-                    EventCollector.SetOpenForm("Fimg");
-                }
-                else
-                {
-                    _image_form.Visible = false;
-                }
+                EnsureImageForm(true);
 
                 if (showFormInFront) _image_form.Show(this);
                 else _image_form.Show(); // this);
@@ -772,6 +762,43 @@ namespace GrblPlotter
                 _image_form.WindowState = FormWindowState.Normal;
                 _image_form.LoadExtern(fileName);
                 fileLoaded = true;
+            }
+            else if (ext == extensionPDF)
+            {
+                // For now: pick a single page, rasterize it and reuse the image-import pipeline.
+                // A future bulk/vector path would iterate pages here instead.
+                int pageCount = PdfWrapper.GetPageCount(fileName);
+                if (pageCount <= 0)
+                {
+                    MessageBox.Show(Localization.GetString("mainLoadError1") + fileName + "'", Localization.GetString("mainAttention"));
+                    return false;
+                }
+
+                using (PdfPageSelectForm pageForm = new PdfPageSelectForm(fileName))
+                {
+                    if (pageForm.ShowDialog(this) != DialogResult.OK)
+                        return false;
+
+                    using (Bitmap pageImage = PdfWrapper.RenderPage(fileName, pageForm.SelectedPageIndex, pageForm.RenderDpi))
+                    {
+                        if (pageImage == null)
+                        {
+                            MessageBox.Show(Localization.GetString("mainLoadError1") + fileName + "'", Localization.GetString("mainAttention"));
+                            return false;
+                        }
+
+                        EnsureImageForm(true);
+
+                        if (showFormInFront) _image_form.Show(this);
+                        else _image_form.Show();
+
+                        showFormsToolStripMenuItem.Visible = true;
+                        _image_form.WindowState = FormWindowState.Normal;
+                        LastLoadedImagePattern = fileName;
+                        _image_form.LoadExternBitmap(pageImage, fileName);
+                        fileLoaded = true;
+                    }
+                }
             }
             else if (extensionHeightMap.Contains(ext))
             {
